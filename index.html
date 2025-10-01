@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buscador de Países</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+  </head>
+  <body>
+    <div id="bg-canvas-container" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="app__header">
+        <h1>Buscador de <span>Países</span></h1>
+        <p class="subtitle">Digite o nome de um país e descubra informações rápidas.</p>
+      </header>
+
+      <main class="card">
+        <div class="search">
+          <input id="country-input" type="text" placeholder="Ex: Brazil, Portugal, Japan" spellcheck="false" />
+          <button id="search-btn" aria-label="Buscar país">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <div id="results" class="results" hidden>
+          <div class="flag-wrap">
+            <img id="flag" alt="Bandeira do país" />
+          </div>
+          <div class="info">
+            <h2 id="name"></h2>
+            <ul class="meta">
+              <li><strong>Capital:</strong> <span id="capital"></span></li>
+              <li><strong>População:</strong> <span id="population"></span></li>
+              <li><strong>Região:</strong> <span id="region"></span></li>
+            </ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <small>Dados por <a href="https://restcountries.com/" target="_blank" rel="noreferrer">REST Countries</a></small>
+      </footer>
+    </div>
+
+    <script type="module" src="./dist/index.js"></script>
+  </body>
+</html>
